@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dem0-suraksha
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dem0-suraksha
+  template:
+    metadata:
+      labels:
+        app: dem0-suraksha
+    spec:
+      containers:
+        - name: dem0-suraksha
+          image: 192.168.1.7:32000/dem0-suraksha:latest
+          ports:
+            - containerPort: 8080
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 40
+            periodSeconds: 30
+            timeoutSeconds: 5
